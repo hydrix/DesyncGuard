@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DesyncGuard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main>
+
+        <header>
+            <a class="brand" href="/">
+                ◈ Desync<span>Guard</span>
+            </a>
+            <span class="tag">LOCAL / SIMULATION</span>
+        </header>
+
+        <section class="hero">
+            <p class="eyebrow">RESEARCH PROTOTYPE — 01</p>
+
+            <h1>
+                Three signals.<br>
+                <em>One decision.</em>
+            </h1>
+
+            <p>
+                Hybrid HTTP Request Smuggling Detection
+                · HTTPS Research Dashboard
+            </p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <article>
+                <small>Analyzed</small>
+                <strong id="total">0</strong>
+            </article>
+
+            <article>
+                <small>Flagged</small>
+                <strong id="flagged">0</strong>
+            </article>
+
+            <article>
+                <small>Simulated blocks</small>
+                <strong id="blocked">0</strong>
+            </article>
+
+        </section>
+
+        <!-- Simulation controls -->
+        <section class="controls">
+
+            <h2>Scenario laboratory</h2>
+
+            <p>
+                Generate fictional observations
+                to test the correlation logic.
+            </p>
+
+            <div class="buttons">
+                <button data-scenario="normal">
+                    Normal
+                </button>
+
+                <button data-scenario="warning">
+                    Network anomaly
+                </button>
+
+                <button data-scenario="mismatch">
+                    Correlated anomaly
+                </button>
+            </div>
+
+            <label>
+                <input type="checkbox" id="prevention" checked>
+                Simulate prevention
+            </label>
+
+        </section>
+
+        <!-- Three detection sources -->
+        <section class="signals">
+
+            <article>
+                <small>01 / NETWORK</small>
+                <h2>Network traffic</h2>
+                <p id="network">Awaiting event</p>
+            </article>
+
+            <article>
+                <small>02 / EDGE</small>
+                <h2>Proxy logs</h2>
+                <p id="proxy">Awaiting event</p>
+            </article>
+
+            <article>
+                <small>03 / ORIGIN</small>
+                <h2>Backend logs</h2>
+                <p id="backend">Awaiting event</p>
+            </article>
+
+        </section>
+
+        <div class="connector">
+            ↓ &nbsp; CORRELATION ENGINE &nbsp; ↓
+        </div>
+
+        <!-- Detection result -->
+        <section class="result" id="result" aria-live="polite">
+
+            <small>DECISION</small>
+
+            <h2 id="status">Ready</h2>
+
+            <p id="action">Select a scenario to begin.</p>
+
+        </section>
+
+        <!-- Event history -->
+        <section class="history">
+
+            <h2>Event history</h2>
+
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Scenario</th>
+                            <th>Decision</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            DesyncGuard / Synthetic events only.
+            No real traffic capture or blocking.
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
