@@ -1,15 +1,14 @@
 const express = require("express");
 const path = require("node:path");
+const pool = require("./database");
 
 const app = express();
 
-// Allow the server to receive JSON
 app.use(express.json({ limit: "4kb" }));
 
-// Serve frontend files
 app.use(express.static(path.join(__dirname, "public")));
 
-// Synthetic observations for testing
+// Synthetic test observations
 const scenarios = {
   normal: {
     network: "Connection completed",
@@ -33,65 +32,100 @@ const scenarios = {
   },
 };
 
-// Store event history
-let events = [];
+// GET: Read events from PostgreSQL
 
-// Send all events to the frontend
-app.get("/api/events", (req, res) => {
-  res.json(events);
-});
+app.get("/api/events", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT * FROM detection_events ORDER BY id DESC",
+    );
 
-// Receive and analyze a simulation
-app.post("/api/demo", (req, res) => {
-  const name = req.body?.scenario;
+    res.json(result.rows);
+  } catch (error) {
+    console.error(error);
 
-  // Validate the scenario
-  if (!Object.hasOwn(scenarios, name)) {
-    return res.status(400).json({
-      error: "Unknown scenario",
+    res.status(500).json({
+      error: "Database error",
     });
   }
+});
 
-  const sample = scenarios[name];
+// POST: Analyze and save a synthetic event
 
-  // Count detected anomalies
-  const count = sample.flags.filter(Boolean).length;
+app.post("/api/demo", async (req, res) => {
+  try {
+    const name = req.body?.scenario;
 
-  // Correlation algorithm
-  const status = count === 0 ? "Normal" : count === 1 ? "Review" : "Alert";
+    if (!Object.hasOwn(scenarios, name)) {
+      return res.status(400).json({
+        error: "Unknown scenario",
+      });
+    }
 
-  // Create an event record
-  const event = {
-    id: events.length + 1,
+    const sample = scenarios[name];
 
-    time: new Date().toISOString(),
+    // Count anomalies
+    const count = sample.flags.filter(Boolean).length;
 
-    scenario: name,
+    // Demonstration correlation logic
+    const status = count === 0 ? "Normal" : count === 1 ? "Review" : "Alert";
 
-    network: sample.network,
-
-    proxy: sample.proxy,
-
-    backend: sample.backend,
-
-    flags: sample.flags,
-
-    status: status,
-
-    action:
+    // Simulated prevention
+    const action =
       status === "Alert" && req.body.prevention === true
         ? "Simulated block"
-        : "Monitor",
-  };
+        : "Monitor";
 
-  // Save event
-  events.unshift(event);
+    // Save event to PostgreSQL
+    const result = await pool.query(
+      `INSERT INTO detection_events
+            (scenario, network, proxy, backend,
+             flags, status, action)
 
-  // Return result to frontend
-  res.json(event);
+            VALUES ($1, $2, $3, $4, $5, $6, $7)
+
+            RETURNING *`,
+
+      [
+        name,
+        sample.network,
+        sample.proxy,
+        sample.backend,
+        sample.flags,
+        status,
+        action,
+      ],
+    );
+
+    res.json(result.rows[0]);
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      error: "Unable to save event",
+    });
+  }
 });
 
-// Start local server
-app.listen(3000, "127.0.0.1", () => {
-  console.log("DesyncGuard: http://127.0.0.1:3000");
-});
+// Start server after checking the database
+
+async function start() {
+  try {
+    await pool.query("SELECT 1");
+
+    console.log("PostgreSQL connected successfully");
+
+    app.listen(3000, "127.0.0.1", () => {
+      console.log("DesyncGuard: http://127.0.0.1:3000");
+    });
+  } catch (error) {
+    console.error("Database connection failed:");
+    console.error(error.message);
+
+    await pool.end();
+
+    process.exitCode = 1;
+  }
+}
+
+start();
