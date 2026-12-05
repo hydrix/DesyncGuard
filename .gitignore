@@ -1,8 +1,28 @@
+# Dependencies
 node_modules/
+
+# Environment variables and credentials
 .env
 .env.*
 !.env.example
+
+# Build files
 .next/
 dist/
 build/
+
+# Server logs
 *.log
+logs/
+
+# Network packet captures
+*.pcap
+*.pcapng
+
+# SSL/TLS private keys
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
