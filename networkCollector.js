@@ -92,6 +92,7 @@ async function collectNetwork() {
     console.log("Saved packets:", count);
   } catch (error) {
     console.error("Collector error:", error.message);
+    process.exitCode = 1;
   } finally {
     await pool.end();
   }

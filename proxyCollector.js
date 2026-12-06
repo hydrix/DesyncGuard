@@ -66,6 +66,7 @@ async function collectProxy() {
     console.log("Invalid records skipped:", skipped);
   } catch (error) {
     console.error("Collector error:", error.message);
+    process.exitCode = 1;
   } finally {
     await pool.end();
   }

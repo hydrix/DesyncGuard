@@ -3,155 +3,259 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DesyncGuard</title>
-
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
+    <header>
+        <div class="brand">
+            <h1>Desync<span>Guard</span></h1>
+            <p>Hybrid HTTP Security Analysis</p>
+        </div>
+
+        <div id="connectionStatus" class="connection">
+            Connecting...
+        </div>
+    </header>
+
     <main>
 
-        <header>
-            <a class="brand" href="/">
-                ◈ Desync<span>Guard</span>
-            </a>
-            <span class="tag">LOCAL / SIMULATION</span>
-        </header>
+        <!-- Introduction -->
+        <section class="intro">
+            <span class="subtitle">SECURITY RESEARCH PLATFORM</span>
 
-        <section class="hero">
-            <p class="eyebrow">RESEARCH PROTOTYPE — 01</p>
-
-            <h1>
-                Three signals.<br>
-                <em>One decision.</em>
-            </h1>
+            <h2>Hybrid Analysis Dashboard</h2>
 
             <p>
-                Hybrid HTTP Request Smuggling Detection
-                · HTTPS Research Dashboard
+                HTTPS network traffic and server log correlation
+                for security research.
             </p>
         </section>
 
-        <!-- Statistics -->
-        <section class="stats">
+        <!-- Research statistics -->
+        <section>
+            <div class="section-heading">
+                <h2>Research Overview</h2>
+                <span id="researchStatus">Loading...</span>
+            </div>
 
-            <article>
-                <small>Analyzed</small>
-                <strong id="total">0</strong>
-            </article>
+            <div class="stats">
 
-            <article>
-                <small>Flagged</small>
-                <strong id="flagged">0</strong>
-            </article>
+                <div class="stat-card">
+                    <p>Total Experiments</p>
+                    <h2 id="researchTotal">0</h2>
+                    <small>Analyzed experiments</small>
+                </div>
 
-            <article>
-                <small>Simulated blocks</small>
-                <strong id="blocked">0</strong>
-            </article>
+                <div class="stat-card">
+                    <p>Consistent</p>
+                    <h2 id="researchConsistent" class="green">0</h2>
+                    <small>Matching observations</small>
+                </div>
 
+                <div class="stat-card">
+                    <p>Review</p>
+                    <h2 id="researchReview" class="yellow">0</h2>
+                    <small>Inconsistent observations</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Incomplete</p>
+                    <h2 id="researchIncomplete" class="gray">0</h2>
+                    <small>Missing evidence</small>
+                </div>
+
+            </div>
         </section>
 
-        <!-- Simulation controls -->
-        <section class="controls">
+        <!-- Architecture -->
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Data Sources</h2>
+            </div>
 
-            <h2>Scenario laboratory</h2>
+            <div class="sources">
 
-            <p>
-                Generate fictional observations
-                to test the correlation logic.
-            </p>
+                <div class="source-card">
+                    <span class="source-number">01</span>
+                    <h3>Network Traffic</h3>
+                    <p>Wireshark / TShark</p>
+                    <small>Packet metadata and TCP streams</small>
+                </div>
 
-            <div class="buttons">
-                <button data-scenario="normal">
-                    Normal
-                </button>
+                <div class="source-card">
+                    <span class="source-number">02</span>
+                    <h3>Reverse Proxy</h3>
+                    <p>Nginx</p>
+                    <small>HTTP request and response logs</small>
+                </div>
 
-                <button data-scenario="warning">
-                    Network anomaly
-                </button>
+                <div class="source-card">
+                    <span class="source-number">03</span>
+                    <h3>Backend Server</h3>
+                    <p>Node.js / Express</p>
+                    <small>Application request observations</small>
+                </div>
 
-                <button data-scenario="mismatch">
-                    Correlated anomaly
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="engine">
+                <h3>Hybrid Analysis Engine</h3>
+                <p>Data correlation and evidence classification</p>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="database">
+                Neon PostgreSQL
+            </div>
+        </section>
+
+        <!-- Actual research experiments -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Experiment History</h2>
+                    <p>Actual analysis results from Neon</p>
+                </div>
+
+                <button id="refreshBtn" class="secondary-btn">
+                    Refresh
                 </button>
             </div>
 
-            <label>
-                <input type="checkbox" id="prevention" checked>
-                Simulate prevention
-            </label>
-
-        </section>
-
-        <!-- Three detection sources -->
-        <section class="signals">
-
-            <article>
-                <small>01 / NETWORK</small>
-                <h2>Network traffic</h2>
-                <p id="network">Awaiting event</p>
-            </article>
-
-            <article>
-                <small>02 / EDGE</small>
-                <h2>Proxy logs</h2>
-                <p id="proxy">Awaiting event</p>
-            </article>
-
-            <article>
-                <small>03 / ORIGIN</small>
-                <h2>Backend logs</h2>
-                <p id="backend">Awaiting event</p>
-            </article>
-
-        </section>
-
-        <div class="connector">
-            ↓ &nbsp; CORRELATION ENGINE &nbsp; ↓
-        </div>
-
-        <!-- Detection result -->
-        <section class="result" id="result" aria-live="polite">
-
-            <small>DECISION</small>
-
-            <h2 id="status">Ready</h2>
-
-            <p id="action">Select a scenario to begin.</p>
-
-        </section>
-
-        <!-- Event history -->
-        <section class="history">
-
-            <h2>Event history</h2>
-
-            <div class="scroll">
+            <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
-                            <th>Time</th>
-                            <th>Scenario</th>
-                            <th>Decision</th>
-                            <th>Action</th>
+                            <th>ID</th>
+                            <th>Sensor</th>
+                            <th>Experiment</th>
+                            <th>Result</th>
+                            <th>Analyzed At</th>
                         </tr>
                     </thead>
 
-                    <tbody id="history"></tbody>
+                    <tbody id="researchTable">
+                        <tr>
+                            <td colspan="5">Loading experiments...</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
 
         </section>
 
-        <footer>
-            DesyncGuard / Synthetic events only.
-            No real traffic capture or blocking.
-        </footer>
+        <!-- Simulation controls -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Simulation Laboratory</h2>
+                    <p>Test classification using synthetic observations</p>
+                </div>
+
+                <span class="simulation-label">SIMULATION</span>
+            </div>
+
+            <div class="controls">
+                <button class="normal-btn" data-scenario="normal">
+                    Normal Scenario
+                </button>
+
+                <button class="warning-btn" data-scenario="warning">
+                    Warning Scenario
+                </button>
+
+                <button class="mismatch-btn" data-scenario="mismatch">
+                    Mismatch Scenario
+                </button>
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="prevention">
+                Enable simulated prevention
+            </label>
+
+            <p id="simulationMessage" class="message">
+                Select a scenario to begin.
+            </p>
+
+            <div class="stats simulation-stats">
+
+                <div class="stat-card">
+                    <p>Recent Events</p>
+                    <h2 id="demoTotal">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Normal</p>
+                    <h2 id="demoNormal" class="green">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Review</p>
+                    <h2 id="demoReview" class="yellow">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Alert</p>
+                    <h2 id="demoAlert" class="red">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Simulation event history -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Simulation Event History</h2>
+                    <p>Latest 10 simulated events</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Time</th>
+                            <th>Scenario</th>
+                            <th>Network</th>
+                            <th>Proxy</th>
+                            <th>Backend</th>
+                            <th>Flags</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="eventTable">
+                        <tr>
+                            <td colspan="9">Loading events...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
 
     </main>
+
+    <footer>
+        <p>DesyncGuard — HTTPS Security Research Project</p>
+        <p>Evidence correlation and synthetic anomaly evaluation</p>
+    </footer>
 
 </body>
 

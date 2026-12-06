@@ -1,17 +1,17 @@
-const backendLogger = require("./backendLogger");
 const express = require("express");
 const path = require("node:path");
 const pool = require("./database");
+const backendLogger = require("./backendLogger");
 
 const app = express();
+const PORT = 3000;
 
+// Middleware
 app.use(backendLogger);
-
 app.use(express.json({ limit: "4kb" }));
-
 app.use(express.static(path.join(__dirname, "public")));
 
-// Synthetic test observations
+// Synthetic demonstration scenarios
 const scenarios = {
   normal: {
     network: "Connection completed",
@@ -35,29 +35,31 @@ const scenarios = {
   },
 };
 
-// GET: Read events from PostgreSQL
-
+// 1. Get demonstration events
 app.get("/api/events", async (req, res) => {
   try {
-    const result = await pool.query(
-      "SELECT * FROM detection_events ORDER BY id DESC",
-    );
+    const result = await pool.query(`
+            SELECT *
+            FROM detection_events
+            ORDER BY id DESC
+            LIMIT 10
+        `);
 
     res.json(result.rows);
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
 
     res.status(500).json({
-      error: "Database error",
+      error: "Failed to load events",
     });
   }
 });
 
-// POST: Analyze and save a synthetic event
-
+// 2. Create a simulated detection event
 app.post("/api/demo", async (req, res) => {
   try {
     const name = req.body?.scenario;
+    const prevention = req.body?.prevention;
 
     if (!Object.hasOwn(scenarios, name)) {
       return res.status(400).json({
@@ -67,26 +69,33 @@ app.post("/api/demo", async (req, res) => {
 
     const sample = scenarios[name];
 
-    // Count anomalies
     const count = sample.flags.filter(Boolean).length;
 
-    // Demonstration correlation logic
-    const status = count === 0 ? "Normal" : count === 1 ? "Review" : "Alert";
+    let status = "Normal";
 
-    // Simulated prevention
-    const action =
-      status === "Alert" && req.body.prevention === true
-        ? "Simulated block"
-        : "Monitor";
+    if (count === 1) {
+      status = "Review";
+    } else if (count > 1) {
+      status = "Alert";
+    }
 
-    // Save event to PostgreSQL
+    let action = "Monitor";
+
+    if (status === "Alert" && prevention === true) {
+      action = "Simulated block";
+    }
+
     const result = await pool.query(
-      `INSERT INTO detection_events
-            (scenario, network, proxy, backend,
-             flags, status, action)
-
-            VALUES ($1, $2, $3, $4, $5, $6, $7)
-
+      `INSERT INTO detection_events (
+                scenario,
+                network,
+                proxy,
+                backend,
+                flags,
+                status,
+                action
+            )
+            VALUES ($1,$2,$3,$4,$5,$6,$7)
             RETURNING *`,
 
       [
@@ -102,33 +111,83 @@ app.post("/api/demo", async (req, res) => {
 
     res.json(result.rows[0]);
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
 
     res.status(500).json({
-      error: "Unable to save event",
+      error: "Failed to create event",
     });
   }
 });
 
-// Start server after checking the database
+// 3. Get actual research experiment results
+app.get("/api/experiments", async (req, res) => {
+  try {
+    const experiments = await pool.query(`
+            SELECT
+                id,
+                sensor_id,
+                experiment_type,
+                result,
+                analyzed_at
+            FROM experiments
+            WHERE analyzed_at IS NOT NULL
+            ORDER BY analyzed_at DESC, id DESC
+            LIMIT 20
+        `);
 
-async function start() {
+    const stats = await pool.query(`
+            SELECT
+                COUNT(*)::int AS total,
+
+                COUNT(*) FILTER (
+                    WHERE result = 'Consistent'
+                )::int AS consistent,
+
+                COUNT(*) FILTER (
+                    WHERE result = 'Review'
+                )::int AS review,
+
+                COUNT(*) FILTER (
+                    WHERE result = 'Incomplete'
+                )::int AS incomplete
+
+            FROM experiments
+            WHERE analyzed_at IS NOT NULL
+        `);
+
+    res.set("Cache-Control", "no-store");
+
+    res.json({
+      experiments: experiments.rows,
+      stats: stats.rows[0],
+    });
+  } catch (error) {
+    console.error(error.message);
+
+    res.status(500).json({
+      error: "Failed to load experiments",
+    });
+  }
+});
+
+// 4. Connect to PostgreSQL and start the server
+async function startServer() {
   try {
     await pool.query("SELECT 1");
 
     console.log("PostgreSQL connected successfully");
 
-    app.listen(3000, "127.0.0.1", () => {
-      console.log("DesyncGuard: http://127.0.0.1:3000");
+    app.listen(PORT, "127.0.0.1", () => {
+      console.log("DesyncGuard is running");
+      console.log("HTTP: http://127.0.0.1:3000");
+      console.log("HTTPS via Nginx: https://localhost:8443");
     });
   } catch (error) {
-    console.error("Database connection failed:");
-    console.error(error.message);
+    console.error("Startup error:", error.message);
 
     await pool.end();
-
     process.exitCode = 1;
   }
 }
 
-start();
+startServer();
