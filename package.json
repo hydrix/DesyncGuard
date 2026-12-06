@@ -6,6 +6,7 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "desyncguard": ".",
     "dotenv": "^18.0.10",
     "express": "^5.1.0",
     "pg": "^8.23.1"

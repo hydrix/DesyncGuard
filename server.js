@@ -1,8 +1,11 @@
+const backendLogger = require("./backendLogger");
 const express = require("express");
 const path = require("node:path");
 const pool = require("./database");
 
 const app = express();
+
+app.use(backendLogger);
 
 app.use(express.json({ limit: "4kb" }));
 

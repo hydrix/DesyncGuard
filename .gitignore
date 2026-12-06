@@ -26,3 +26,6 @@ logs/
 *.db
 *.sqlite
 *.sqlite3
+captures/
+*.pcap
+*.pcapng
