@@ -5,7 +5,8 @@
   "scripts": {
     "start": "node server.js",
     "experiment": "node runExperiment.js",
-    "test": "node testEngine.js"
+    "test": "node testEngine.js",
+    "monitor": "node autoMonitor.js"
   },
   "dependencies": {
     "desyncguard": ".",
