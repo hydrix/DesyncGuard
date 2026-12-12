@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "experiment": "node runExperiment.js",
-    "test": "node testEngine.js",
-    "monitor": "node autoMonitor.js"
+    "monitor": "node autoMonitor.js",
+    "collect": "node collector.js logs",
+    "experiment": "node analysisEngine.js",
+    "test": "node tests/testEngine.js",
+    "evaluate": "node evaluation.js",
+    "performance": "node evaluation.js performance"
   },
   "dependencies": {
     "desyncguard": ".",

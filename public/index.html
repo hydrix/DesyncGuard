@@ -12,126 +12,136 @@
 <body>
 
     <header>
-        <div class="brand">
+        <div>
             <h1>Desync<span>Guard</span></h1>
             <p>Hybrid HTTP Security Analysis</p>
         </div>
-
-        <div id="connectionStatus" class="connection">
-            Connecting...
-        </div>
+        <p id="connectionStatus">Connecting...</p>
     </header>
+
+    <nav>
+        <a href="#overview">Overview</a>
+        <a href="#notifications">Notifications</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#protection">Protection</a>
+        <a href="#research">Research</a>
+        <a href="#simulation">Simulation</a>
+    </nav>
 
     <main>
 
-        <!-- Introduction -->
-        <section class="intro">
-            <span class="subtitle">SECURITY RESEARCH PLATFORM</span>
+        <!-- Overview -->
 
-            <h2>Hybrid Analysis Dashboard</h2>
+        <section id="overview">
 
-            <p>
-                HTTPS network traffic and server log correlation
-                for security research.
-            </p>
-        </section>
-
-        <!-- Research statistics -->
-        <section>
             <div class="section-heading">
                 <h2>Research Overview</h2>
-                <span id="researchStatus">Loading...</span>
+                <button id="refreshBtn">Refresh</button>
             </div>
+
+            <p id="researchStatus">Loading...</p>
 
             <div class="stats">
 
-                <div class="stat-card">
-                    <p>Total Experiments</p>
-                    <h2 id="researchTotal">0</h2>
-                    <small>Analyzed experiments</small>
+                <div class="card">
+                    <h3>Total Experiments</h3>
+                    <h2 id="researchTotal">-</h2>
                 </div>
 
-                <div class="stat-card">
-                    <p>Consistent</p>
-                    <h2 id="researchConsistent" class="green">0</h2>
-                    <small>Matching observations</small>
+                <div class="card">
+                    <h3>Consistent</h3>
+                    <h2 id="researchConsistent" class="green">-</h2>
                 </div>
 
-                <div class="stat-card">
-                    <p>Review</p>
-                    <h2 id="researchReview" class="yellow">0</h2>
-                    <small>Inconsistent observations</small>
+                <div class="card">
+                    <h3>Review</h3>
+                    <h2 id="researchReview" class="yellow">-</h2>
                 </div>
 
-                <div class="stat-card">
-                    <p>Incomplete</p>
-                    <h2 id="researchIncomplete" class="gray">0</h2>
-                    <small>Missing evidence</small>
+                <div class="card">
+                    <h3>Incomplete</h3>
+                    <h2 id="researchIncomplete" class="gray">-</h2>
                 </div>
 
             </div>
+
         </section>
 
         <!-- Architecture -->
+
         <section class="panel">
-            <div class="section-heading">
-                <h2>Data Sources</h2>
-            </div>
+
+            <h2>Data Sources</h2>
 
             <div class="sources">
 
-                <div class="source-card">
-                    <span class="source-number">01</span>
+                <div class="card">
                     <h3>Network Traffic</h3>
                     <p>Wireshark / TShark</p>
                     <small>Packet metadata and TCP streams</small>
                 </div>
 
-                <div class="source-card">
-                    <span class="source-number">02</span>
+                <div class="card">
                     <h3>Reverse Proxy</h3>
                     <p>Nginx</p>
                     <small>HTTP request and response logs</small>
                 </div>
 
-                <div class="source-card">
-                    <span class="source-number">03</span>
+                <div class="card">
                     <h3>Backend Server</h3>
                     <p>Node.js / Express</p>
-                    <small>Application request observations</small>
+                    <small>Application request logs</small>
                 </div>
 
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="database">
+                <h3>Neon PostgreSQL</h3>
+                <p>Shared database for PC1 and PC2</p>
             </div>
 
             <div class="arrow">↓</div>
 
             <div class="engine">
                 <h3>Hybrid Analysis Engine</h3>
-                <p>Data correlation and evidence classification</p>
+                <p>Data correlation and classification</p>
             </div>
 
-            <div class="arrow">↓</div>
-
-            <div class="database">
-                Neon PostgreSQL
-            </div>
         </section>
 
-        <!-- Actual research experiments -->
-        <section class="panel">
+        <!-- Notifications -->
+
+        <section class="panel" id="notifications">
 
             <div class="section-heading">
-                <div>
-                    <h2>Experiment History</h2>
-                    <p>Actual analysis results from Neon</p>
-                </div>
-
-                <button id="refreshBtn" class="secondary-btn">
-                    Refresh
-                </button>
+                <h2>Security Notifications</h2>
+                <span id="notificationCount">-</span>
             </div>
 
-            <div class="table-wrapper">
+            <p class="description">
+                Latest five results. Counter shows Review and
+                Incomplete results among the latest 20 experiments.
+            </p>
+
+            <div id="notificationList" aria-live="polite">
+                Loading notifications...
+            </div>
+
+            <p class="description">
+                Inconsistent evidence does not confirm an attack.
+            </p>
+
+        </section>
+
+        <!-- Experiment history -->
+
+        <section class="panel" id="experiments">
+
+            <h2>Experiment History</h2>
+
+            <div class="table-container">
                 <table>
                     <thead>
                         <tr>
@@ -139,31 +149,202 @@
                             <th>Sensor</th>
                             <th>Experiment</th>
                             <th>Result</th>
-                            <th>Analyzed At</th>
+                            <th>Time</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
-
-                    <tbody id="researchTable">
-                        <tr>
-                            <td colspan="5">Loading experiments...</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="researchTable"></tbody>
                 </table>
             </div>
 
         </section>
 
-        <!-- Simulation controls -->
-        <section class="panel">
+        <!-- Inspector -->
+
+        <section class="panel" id="inspector" hidden>
 
             <div class="section-heading">
-                <div>
-                    <h2>Simulation Laboratory</h2>
-                    <p>Test classification using synthetic observations</p>
+                <h2>Experiment Inspector</h2>
+                <button id="closeInspector">Close</button>
+            </div>
+
+            <p id="inspectorTitle"></p>
+
+            <div class="detail-card">
+                <h3>Network Observations</h3>
+                <pre id="networkDetails"></pre>
+            </div>
+
+            <div class="detail-grid">
+
+                <div class="detail-card">
+                    <h3>Nginx Proxy</h3>
+                    <pre id="proxyDetails"></pre>
                 </div>
 
-                <span class="simulation-label">SIMULATION</span>
+                <div class="detail-card">
+                    <h3>Node.js Backend</h3>
+                    <pre id="backendDetails"></pre>
+                </div>
+
             </div>
+
+            <div class="detail-card">
+                <h3>Evidence Comparison</h3>
+                <div id="comparisonDetails"></div>
+            </div>
+
+            <p class="description">
+                Displays currently available evidence.
+            </p>
+
+        </section>
+
+        <!-- Protection history -->
+
+        <section class="panel" id="protection">
+
+            <h2>Request Protection Monitor</h2>
+
+            <p id="preventionStatus">Loading...</p>
+
+            <div class="stats">
+
+                <div class="card">
+                    <h3>Total Rejections</h3>
+                    <h2 id="blockedTotal" class="red">-</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Bad Request (400)</h3>
+                    <h2 id="blocked400" class="yellow">-</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Content Too Large (413)</h3>
+                    <h2 id="blocked413" class="red">-</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Unsupported Type (415)</h3>
+                    <h2 id="blocked415" class="yellow">-</h2>
+                </div>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sensor</th>
+                            <th>Method</th>
+                            <th>Path</th>
+                            <th>Status</th>
+                            <th>Backend Evidence</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="preventionTable"></tbody>
+                </table>
+            </div>
+
+            <p class="description">
+                HTTP rejections are not necessarily attacks.
+                Missing backend records may indicate incomplete collection.
+            </p>
+
+        </section>
+
+        <!-- Research results -->
+
+        <section class="panel" id="research">
+
+            <h2>Research Evaluation</h2>
+
+            <p id="evaluationStatus">Loading...</p>
+
+            <h3>Synthetic Dataset Evaluation</h3>
+
+            <p class="description">
+                Synthetic classification results, not real-world
+                attack detection accuracy.
+            </p>
+
+            <div id="accuracyChart"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-score</th>
+                            <th>FPR</th>
+                        </tr>
+                    </thead>
+                    <tbody id="evaluationTable"></tbody>
+                </table>
+            </div>
+
+            <h3>Normal Traffic Evaluation</h3>
+
+            <p class="description">
+                Review rate excludes incomplete observations.
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sensor</th>
+                            <th>Total</th>
+                            <th>Consistent</th>
+                            <th>Review</th>
+                            <th>Incomplete</th>
+                            <th>Review Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody id="normalTable"></tbody>
+                </table>
+            </div>
+
+            <h3>Performance Evaluation</h3>
+
+            <p class="description">
+                Latest stored-evidence benchmark from each computer.
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Computer</th>
+                            <th>Experiment</th>
+                            <th>Average</th>
+                            <th>Minimum</th>
+                            <th>Maximum</th>
+                            <th>Repetitions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="performanceTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Simulation -->
+
+        <section class="panel" id="simulation">
+
+            <h2>Simulation Laboratory</h2>
+
+            <p class="description">
+                Synthetic demonstration only. No real attack
+                traffic or blocking is performed.
+            </p>
 
             <div class="controls">
                 <button class="normal-btn" data-scenario="normal">
@@ -179,52 +360,50 @@
                 </button>
             </div>
 
-            <label class="checkbox-label">
+            <label>
                 <input type="checkbox" id="prevention">
                 Enable simulated prevention
             </label>
 
-            <p id="simulationMessage" class="message">
-                Select a scenario to begin.
+            <p id="simulationMessage">
+                Select a scenario.
             </p>
 
-            <div class="stats simulation-stats">
+            <div class="stats">
 
-                <div class="stat-card">
-                    <p>Recent Events</p>
-                    <h2 id="demoTotal">0</h2>
+                <div class="card">
+                    <h3>Recent Events</h3>
+                    <h2 id="demoTotal">-</h2>
                 </div>
 
-                <div class="stat-card">
-                    <p>Normal</p>
-                    <h2 id="demoNormal" class="green">0</h2>
+                <div class="card">
+                    <h3>Normal</h3>
+                    <h2 id="demoNormal" class="green">-</h2>
                 </div>
 
-                <div class="stat-card">
-                    <p>Review</p>
-                    <h2 id="demoReview" class="yellow">0</h2>
+                <div class="card">
+                    <h3>Review</h3>
+                    <h2 id="demoReview" class="yellow">-</h2>
                 </div>
 
-                <div class="stat-card">
-                    <p>Alert</p>
-                    <h2 id="demoAlert" class="red">0</h2>
+                <div class="card">
+                    <h3>Alert</h3>
+                    <h2 id="demoAlert" class="red">-</h2>
                 </div>
 
             </div>
 
         </section>
 
-        <!-- Simulation event history -->
+        <!-- Simulation history -->
+
         <section class="panel">
 
-            <div class="section-heading">
-                <div>
-                    <h2>Simulation Event History</h2>
-                    <p>Latest 10 simulated events</p>
-                </div>
-            </div>
+            <h2>Simulation Event History</h2>
 
-            <div class="table-wrapper">
+            <p class="description">Latest 10 simulated events</p>
+
+            <div class="table-container">
                 <table>
                     <thead>
                         <tr>
@@ -239,12 +418,7 @@
                             <th>Action</th>
                         </tr>
                     </thead>
-
-                    <tbody id="eventTable">
-                        <tr>
-                            <td colspan="9">Loading events...</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="eventTable"></tbody>
                 </table>
             </div>
 
@@ -253,8 +427,7 @@
     </main>
 
     <footer>
-        <p>DesyncGuard — HTTPS Security Research Project</p>
-        <p>Evidence correlation and synthetic anomaly evaluation</p>
+        DesyncGuard - University Research Project
     </footer>
 
 </body>

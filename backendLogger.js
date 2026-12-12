@@ -7,6 +7,17 @@ const logPath = path.join(logDir, "backend.jsonl");
 
 fs.mkdirSync(logDir, { recursive: true });
 
+const knownPaths = [
+  "/",
+  "/api/events",
+  "/api/demo",
+  "/api/experiments",
+  "/api/prevention",
+  "/api/research",
+  "/style.css",
+  "/script.js",
+];
+
 function backendLogger(req, res, next) {
   const start = performance.now();
 
@@ -16,18 +27,15 @@ function backendLogger(req, res, next) {
     ? forwardedId
     : null;
 
-  const knownPaths = [
-    "/",
-    "/api/events",
-    "/api/demo",
-    "/api/experiments",
-    "/style.css",
-    "/script.js",
-  ];
+  let uri = "other";
 
-  const uri = knownPaths.includes(req.path) ? req.path : "other";
+  if (knownPaths.includes(req.path)) {
+    uri = req.path;
+  } else if (/^\/api\/experiments\/\d+$/.test(req.path)) {
+    uri = req.path;
+  }
 
-  res.once("finish", () => {
+  res.once("finish", function () {
     const data = {
       event_id: randomUUID(),
       time: new Date().toISOString(),

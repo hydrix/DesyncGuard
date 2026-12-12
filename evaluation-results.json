@@ -1,0 +1,44 @@
+[
+    {
+        "Method": "Network",
+        "TP": 3,
+        "TN": 4,
+        "FP": 0,
+        "FN": 3,
+        "Accuracy": "70.00%",
+        "Precision": "100.00%",
+        "Recall": "50.00%",
+        "F1": "66.67%",
+        "FPR": "0.00%",
+        "Coverage": "100.00%",
+        "Incomplete": 0
+    },
+    {
+        "Method": "Server Logs",
+        "TP": 4,
+        "TN": 4,
+        "FP": 0,
+        "FN": 2,
+        "Accuracy": "80.00%",
+        "Precision": "100.00%",
+        "Recall": "66.67%",
+        "F1": "80.00%",
+        "FPR": "0.00%",
+        "Coverage": "100.00%",
+        "Incomplete": 0
+    },
+    {
+        "Method": "Hybrid",
+        "TP": 6,
+        "TN": 4,
+        "FP": 0,
+        "FN": 0,
+        "Accuracy": "100.00%",
+        "Precision": "100.00%",
+        "Recall": "100.00%",
+        "F1": "100.00%",
+        "FPR": "0.00%",
+        "Coverage": "100.00%",
+        "Incomplete": 0
+    }
+]
